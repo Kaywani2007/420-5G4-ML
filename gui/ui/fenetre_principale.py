@@ -12,6 +12,12 @@ from .page_statistiques import PageStatistiques
 from .page_utilisateurs import PageUtilisateurs
 
 
+FOND_NAV = ("gray78", "gray17")
+FOND_NAV_ACTIF = ("gray65", "gray28")
+FOND_NAV_SURVOL = ("gray72", "gray24")
+TEXTE_NAV = ("gray10", "#DCE4EE")
+
+
 class FenetrePrincipale(ctk.CTk):
     def __init__(self) -> None:
         super().__init__()
@@ -89,7 +95,9 @@ class FenetrePrincipale(ctk.CTk):
                 anchor="w",
                 height=42,
                 corner_radius=8,
-                fg_color="transparent",
+                fg_color=FOND_NAV,
+                hover_color=FOND_NAV_SURVOL,
+                text_color=TEXTE_NAV,
                 command=lambda nom=cle: self._afficher_page(nom),
             )
             bouton.grid(
@@ -108,8 +116,6 @@ class FenetrePrincipale(ctk.CTk):
             self._barre_laterale,
             text="Créer une sauvegarde",
             height=38,
-            fg_color="transparent",
-            border_width=1,
             command=self._creer_sauvegarde,
         ).grid(row=9, column=0, sticky="ew", padx=14, pady=(0, 14))
 
@@ -201,9 +207,9 @@ class FenetrePrincipale(ctk.CTk):
 
         for cle, bouton in self._boutons_navigation.items():
             if cle == nom:
-                bouton.configure(fg_color=("gray78", "gray28"))
+                bouton.configure(fg_color=FOND_NAV_ACTIF)
             else:
-                bouton.configure(fg_color="transparent")
+                bouton.configure(fg_color=FOND_NAV)
 
         self._pages[nom].rafraichir()
 
