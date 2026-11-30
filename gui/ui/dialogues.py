@@ -74,8 +74,8 @@ class DialogueFormulaire(ctk.CTkToplevel):
         ctk.CTkButton(
             boutons,
             text="Annuler",
-            fg_color="transparent",
-            border_width=1,
+            fg_color="#9e3b3b",
+            hover_color="#7f2f2f",
             command=self._annuler,
         ).grid(row=0, column=0, sticky="ew", padx=(0, 6))
 

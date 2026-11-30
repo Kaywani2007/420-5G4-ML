@@ -117,8 +117,6 @@ class PageLivres(ctk.CTkFrame):
             text="Réinitialiser",
             width=110,
             height=36,
-            fg_color="transparent",
-            border_width=1,
             command=self._reinitialiser,
         ).grid(row=0, column=4, padx=(0, 12), pady=12)
 
